@@ -1,0 +1,73 @@
+<!-- Filename: index.html -->
+<ul id="activity" style="margin-top:10px;list-style:none"></ul>
+</div>
+</section>
+
+
+<aside>
+<div class="card">
+<h4>Quick Actions</h4>
+<p class="small">Useful shortcuts</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+<a class="button primary" href="login.html">New Transfer</a>
+<a class="button muted" href="transfer.html">New Transfer</a>
+<a class="button muted" href="account.html">Manage Cards</a>
+<a class="button muted" href="register.html">Add Beneficiary</a>
+</div>
+</div>
+</aside>
+</main>
+
+
+<script>
+// Simple JS Singleton: Bank (client-side mock)
+const Bank = (function(){
+let instance;
+function create(){
+const state = {
+user: {name:'A. Customer', balance:12500.50, wallet: 950.75},
+activity: [
+{desc:'UPI Payment to Grocery', amount:-550, date:'2025-09-28'},
+{desc:'Salary Credit', amount:50000, date:'2025-09-25'},
+{desc:'Mobile Recharge', amount:-199, date:'2025-09-20'}
+]
+};
+return {
+getUser:()=>state.user,
+getBalance:()=>state.user.balance,
+getWallet:()=>state.user.wallet,
+getActivity:()=>state.activity,
+transfer:function(to,amt){
+if(amt<=0) return {ok:false,msg:'Invalid amount'};
+if(amt>state.user.balance) return {ok:false,msg:'Insufficient funds'};
+state.user.balance -= amt;
+state.activity.unshift({desc:`Transfer to ${to}`,amount:-amt,date:new Date().toISOString().slice(0,10)});
+return {ok:true}
+}
+}
+}
+return {
+getInstance:function(){
+if(!instance) instance = create();
+return instance;
+}
+}
+})();
+
+
+// UI wiring
+const bank = Bank.getInstance();
+document.getElementById('user-name').textContent = bank.getUser().name;
+document.getElementById('balance').textContent = '₹' + bank.getBalance().toFixed(2);
+document.getElementById('wallet').textContent = 'PayTM • ₹' + bank.getWallet().toFixed(2);
+const actEl = document.getElementById('activity');
+bank.getActivity().slice(0,5).forEach(a=>{
+const li = document.createElement('li');
+li.className='small';
+li.style.padding='8px 0';
+li.textContent = `${a.date} — ${a.desc} — ${a.amount<0?'-':'+'}₹${Math.abs(a.amount).toFixed(2)}`;
+actEl.appendChild(li);
+});
+</script>
+</body>
+</html>

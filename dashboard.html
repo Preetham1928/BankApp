@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - MyBank</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    header, main, footer {
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 20px;
+    }
+    header {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    header h1 { margin: 0; }
+    nav { margin-top: 10px; }
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 10px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    nav a:hover { background: #fff; color: #3498db; }
+    main {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    th { background: rgba(255,255,255,0.25); }
+    tr:nth-child(even) { background: rgba(255,255,255,0.1); }
+    footer { text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏦 MyBank Dashboard</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="history.html">History</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Account Summary</h2>
+    <div class="card">
+      <p><strong>Account Holder:</strong> Alice Johnson</p>
+      <p><strong>Account Number:</strong> 123456789</p>
+      <p><strong>Balance:</strong> ₹85,000</p>
+    </div>
+    <h2>Recent Transactions</h2>
+    <table>
+      <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+      <tr><td>2025-10-01</td><td>Transfer to Bob</td><td>- ₹5,000</td><td>Success</td></tr>
+      <tr><td>2025-09-28</td><td>Salary Credit</td><td>+ ₹50,000</td><td>Success</td></tr>
+      <tr><td>2025-09-20</td><td>Electricity Bill</td><td>- ₹1,200</td><td>Success</td></tr>
+    </table>
+  </main>
+  <footer>© 2025 MyBank. All Rights Reserved.</footer>
+</body>
+</html>
